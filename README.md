@@ -38,14 +38,14 @@ n: New  e: Edit  d: Delete  Enter: Details  L: Lock  U: Unlock  x: Extend
 
 ```bash
 # One-line install (run as root)
-curl -fsSL https://raw.githubusercontent.com/yourusername/ssh-manager/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/saad17h/ssh-manager/main/install.sh | bash
 ```
 
 ### Manual Installation
 
 ```bash
 # Download binary
-wget https://github.com/yourusername/ssh-manager/releases/latest/download/ssh-manager-linux-amd64.tar.gz
+wget https://github.com/saad17h/ssh-manager/releases/latest/download/ssh-manager-linux-amd64.tar.gz
 tar -xzf ssh-manager-linux-amd64.tar.gz
 sudo mv ssh-manager /usr/local/bin/
 
@@ -208,7 +208,7 @@ sudo systemctl restart ssh-manager
 
 ```bash
 # Clone
-git clone https://github.com/yourusername/ssh-manager
+git clone https://github.com/saad17h/ssh-manager
 cd ssh-manager
 
 # Build
@@ -276,5 +276,5 @@ MIT License - see LICENSE file for details.
 
 ## Support
 
-- Issues: [GitHub Issues](https://github.com/yourusername/ssh-manager/issues)
-- Discussions: [GitHub Discussions](https://github.com/yourusername/ssh-manager/discussions)
+- Issues: [GitHub Issues](https://github.com/saad17h/ssh-manager/issues)
+- Discussions: [GitHub Discussions](https://github.com/saad17h/ssh-manager/discussions)
