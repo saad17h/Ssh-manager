@@ -1,0 +1,33 @@
+[Unit]
+Description=SSH Manager - User Management and Traffic Monitoring
+Documentation=https://github.com/yourusername/ssh-manager
+After=network.target ssh.service
+Wants=ssh.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+# Run as root for user management and iptables access
+ExecStart=/usr/local/bin/ssh-manager
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ssh-manager
+
+# Security hardening
+NoNewPrivileges=false
+# Required for user management, iptables, reading /etc/shadow
+CapabilityBoundingSet=CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_SYS_ADMIN CAP_NET_ADMIN CAP_SETUID CAP_SETGID
+AmbientCapabilities=CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_SYS_ADMIN CAP_NET_ADMIN CAP_SETUID CAP_SETGID
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Environment
+Environment=SSH_MANAGER_CONFIG=/etc/ssh-manager/config.yaml
+
+[Install]
+WantedBy=multi-user.target

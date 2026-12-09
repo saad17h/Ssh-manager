@@ -1,0 +1,39 @@
+# Build artifacts
+ssh-manager
+ssh-manager-*
+*.tar.gz
+
+# Release
+release/
+
+# Dependencies
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+/var/log/ssh-manager/
+
+# Database
+*.db
+*.db-journal
+
+# Config (local overrides)
+config.local.yaml
+
+# Test coverage
+coverage.out
+coverage.html
+
+# Profiling
+cpu.prof
+mem.prof

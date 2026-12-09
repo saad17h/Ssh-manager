@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  ssh-manager:
+    build: .
+    container_name: ssh-manager
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    volumes:
+      - /etc/ssh:/etc/ssh:ro
+      - /etc/shadow:/etc/shadow:ro
+      - /etc/passwd:/etc/passwd:ro
+      - /etc/group:/etc/group:ro
+      - /home:/home
+      - /var/lib/ssh-manager:/var/lib/ssh-manager
+      - /var/log/ssh-manager:/var/log/ssh-manager
+      - ./config.yaml:/etc/ssh-manager/config.yaml:ro
+    environment:
+      - SSH_MANAGER_CONFIG=/etc/ssh-manager/config.yaml
+      - TZ=UTC
+    cap_add:
+      - SYS_ADMIN
+      - NET_ADMIN
+      - DAC_OVERRIDE
+      - DAC_READ_SEARCH
+      - SETUID
+      - SETGID
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Optional: vnstat for better traffic monitoring
+  vnstat:
+    image: alpine:3.20
+    container_name: vnstat
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    volumes:
+      - /var/lib/vnstat:/var/lib/vnstat
+      - /etc/vnstat.conf:/etc/vnstat.conf:ro
+    command: >
+      sh -c "
+        apk add --no-cache vnstat &&
+        vnstatd -n -d
+      "
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  default:
+    name: ssh-manager-network

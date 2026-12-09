@@ -1,0 +1,44 @@
+# SSH Manager Configuration
+app:
+  name: "SSH Manager"
+  version: "1.0.0"
+  data_dir: "/etc/ssh-manager"
+  log_level: "info"
+
+ssh:
+  # SSH server configuration
+  config_path: "/etc/ssh/sshd_config"
+  authorized_keys_dir: "/home"
+  shell: "/bin/bash"
+  # Default settings for new users
+  default_shell: "/bin/bash"
+  create_home: true
+  skeleton_dir: "/etc/skel"
+
+traffic:
+  # Traffic monitoring configuration
+  enabled: true
+  # Method: "iptables" (per-user) or "vnstat" (per-interface)
+  method: "iptables"
+  # Interface to monitor (for vnstat)
+  interface: "eth0"
+  # iptables chain name for accounting
+  chain_name: "SSH_MANAGER_ACCT"
+  # Data retention days
+  retention_days: 30
+  # Update interval in seconds
+  update_interval: 60
+
+database:
+  # SQLite database for user metadata
+  path: "/etc/ssh-manager/users.db"
+
+security:
+  # Password policy
+  min_password_length: 8
+  require_uppercase: true
+  require_lowercase: true
+  require_numbers: true
+  require_special: false
+  # SSH key only authentication (disable password)
+  ssh_key_only: false
