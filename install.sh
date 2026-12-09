@@ -238,7 +238,6 @@ EOF
     
     # Apply rules
     iptables-restore < /etc/iptables/ssh-manager.rules 2>/dev/null || true
-    ip6tables-restore < /etc/iptables/ssh-manager.rules 2>/dev/null || true
     
     # Save rules
     netfilter-persistent save
