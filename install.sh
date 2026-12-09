@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # SSH Manager Installation Script for Ubuntu VPS
-# Run as root: curl -fsSL https://raw.githubusercontent.com/yourusername/ssh-manager/main/install.sh | bash
+# Run as root: curl -fsSL https://raw.githubusercontent.com/saad17h/ssh-manager/main/install.sh | bash
 
 set -euo pipefail
 
@@ -13,7 +13,7 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # Configuration
-REPO_URL="https://github.com/yourusername/ssh-manager"
+REPO_URL="https://github.com/saad17h/ssh-manager"
 BINARY_NAME="ssh-manager"
 INSTALL_DIR="/usr/local/bin"
 CONFIG_DIR="/etc/ssh-manager"
@@ -67,7 +67,6 @@ install_dependencies() {
     apt-get update
     apt-get install -y \
         iptables \
-        ip6tables \
         sqlite3 \
         vnstat \
         curl \
@@ -188,7 +187,7 @@ install_service() {
     cat > "/etc/systemd/system/${SERVICE_NAME}.service" << 'EOF'
 [Unit]
 Description=SSH Manager - User Management and Traffic Monitoring
-Documentation=https://github.com/yourusername/ssh-manager
+Documentation=https://github.com/saad17h/ssh-manager
 After=network.target ssh.service
 Wants=ssh.service
 
